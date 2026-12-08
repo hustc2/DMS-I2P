@@ -31,10 +31,10 @@ data/
 
 ### Model weights
 
-| Weights | Expected path |
-| --- | --- |
-| DMS-I2P for 7-Scenes | `ckpt/model_7scenes.pth` |
-| DMS-I2P for RGB-D Scenes V2 | `ckpt/model_rgbdscenes.pth` |
+| Weights | Expected path | Download | Extraction code |
+| --- | --- | --- | --- |
+| DMS-I2P for 7-Scenes | `ckpt/model_7scenes.pth` | [Baidu Netdisk](https://pan.baidu.com/s/1hLCxh3Or0hxsgXIamc66cg?pwd=f8ac) | `f8ac` |
+| DMS-I2P for RGB-D Scenes V2 | `ckpt/model_rgbdscenes.pth` | [Baidu Netdisk](https://pan.baidu.com/s/1xI6SKgLWVGPCQsyMBYNxSQ?pwd=fdur) | `fdur` |
 
 Both model checkpoints include the DINOv3 ConvNeXt-Tiny backbone. If you use a checkpoint that omits backbone weights, save the standalone weights from [Meta's DINOv3 release](https://github.com/facebookresearch/dinov3#pretrained-models) as `ckpt/dinov3_convnext_tiny.pth`.
 
