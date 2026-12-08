@@ -2,6 +2,8 @@
 
 Official PyTorch implementation of **DMS-I2P: Depth-aware multi-scale image-to-point cloud registration method**.
 
+**Zhanfei Chen, Bo Xiao, Fengnian Tian, Lin Hu, and Renfu Li**
+
 DMS-I2P estimates the relative pose between an RGB image and a 3D point cloud. 
 
 This repository provides model definitions and evaluation for 7-Scenes and RGB-D Scenes V2.
