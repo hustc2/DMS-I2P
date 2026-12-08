@@ -48,7 +48,7 @@ python ckpt/checkpoint.py extract ckpt/ckpt_rgbdscenes.pth ckpt/model_rgbdscenes
 
 ### Predicted depth
 
-The paper uses [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) for monocular depth estimation. Generate depth predictions from the RGB test images and save each as a single-channel NumPy array (`.npy`) of shape `(480, 640)`.
+The paper uses [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) with the `depth_anything_v2_metric_hypersim_vitl` checkpoint for monocular depth estimation. Generate depth predictions from the RGB test images and save each as a single-channel NumPy array (`.npy`) of shape `(480, 640)`.
 
 Store predicted depth under `output/7Scenes/depth/test/` or `output/RGBDScenesV2/depth/test/`. Mirror each sample's relative `depth_file` path and replace its extension with `.npy`. `--output_root` changes the base directory for predicted depth and evaluation outputs.
 
