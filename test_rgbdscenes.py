@@ -8,7 +8,7 @@ import os
 from torch import Tensor
 from collections import defaultdict
 
-from ckpt.checkpoint import load_model_state_dict
+from ckpt.checkpoint import load_evaluation_model
 from load_data_rgbdscenes import test_data_loader
 from models.model_rgbdscenes import I2PREG
 from config_rgbdscenes import get_config
@@ -57,7 +57,6 @@ def test(cfg):
     device = torch.device("cuda")
 
     os.makedirs(cfg.output_root, exist_ok=True)
-    checkpoint_path = cfg.checkpoint or os.path.join(cfg.output_root, "ckpt_dir", f"ckpt_{cfg.ckptnum}.pth")
 
     current_time = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     log_file = os.path.join(cfg.output_root, f"testing_log_{current_time}.txt")
@@ -71,9 +70,7 @@ def test(cfg):
 
     test_loader, _ = test_data_loader(cfg)
 
-    model = I2PREG(cfg).to(device)
-    model.load_state_dict(load_model_state_dict(checkpoint_path), strict=False)
-    model.eval()
+    model = load_evaluation_model(I2PREG, cfg).to(device).eval()
     with torch.no_grad():
         progress_bar = tqdm(enumerate(test_loader), total=len(test_loader))
         scene_results = defaultdict(lambda: {"inlier_ratio": [], "feature_matching_recall": [], "registration_recall": [], "patch_inlier_ratio": []})

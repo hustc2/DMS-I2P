@@ -1,13 +1,29 @@
+from pathlib import Path
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from ckpt.checkpoint import load_model_state_dict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DINOV3_WEIGHTS = PROJECT_ROOT / "ckpt" / "dinov3_convnext_tiny.pth"
+
 class Convnext_tiny(nn.Module):
 
-    def __init__(self, ):
+    def __init__(self, pretrained=True):
         super().__init__()
 
-        self.dinov3_convnext_tiny = torch.hub.load('dinov3/', 'dinov3_convnext_tiny', source='local', weights='ckpt/dinov3_convnext_tiny.pth')
+        self.dinov3_convnext_tiny = torch.hub.load(
+            str(PROJECT_ROOT / "dinov3"),
+            "dinov3_convnext_tiny",
+            source="local",
+            pretrained=pretrained,
+            weights=str(DINOV3_WEIGHTS),
+        )
+
+    def load_pretrained(self):
+        self.dinov3_convnext_tiny.load_state_dict(load_model_state_dict(DINOV3_WEIGHTS))
 
     def forward(self, x):
         h, w = x.shape[2:]
@@ -87,14 +103,14 @@ class ResNetDecoder(nn.Module):
         return out
 
 class ImgBone(nn.Module):
-    def __init__(self, ):
+    def __init__(self, pretrained_backbone=True):
         super().__init__()
         self.atten = nn.ModuleList([nn.MultiheadAttention(embed_dim=96, num_heads=4, dropout=0.0, batch_first=True),
                                     nn.MultiheadAttention(embed_dim=192, num_heads=4, dropout=0.0, batch_first=True),
                                     nn.MultiheadAttention(embed_dim=384, num_heads=4, dropout=0.0, batch_first=True),
                                     nn.MultiheadAttention(embed_dim=768, num_heads=4, dropout=0.0, batch_first=True)])
         self.linear = nn.ModuleList([nn.Linear(96*3, 96), nn.Linear(192*3, 192), nn.Linear(384*3, 384), nn.Linear(768*3, 768)])
-        self.resnet = Convnext_tiny()
+        self.resnet = Convnext_tiny(pretrained=pretrained_backbone)
         for p in self.resnet.parameters():
             p.requires_grad = False
         encoder_channels = [96, 192, 384, 768]

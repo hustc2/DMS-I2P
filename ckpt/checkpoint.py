@@ -31,6 +31,17 @@ def load_model_state_dict(path):
     return _model_state_dict(_read_checkpoint(path))
 
 
+def load_evaluation_model(model_type, config):
+    state = load_model_state_dict(config.checkpoint)
+    model = model_type(config, pretrained_backbone=False)
+    backbone = model.img_bone.resnet
+    prefix = "img_bone.resnet.dinov3_convnext_tiny."
+    if any(prefix + name not in state for name in backbone.dinov3_convnext_tiny.state_dict()):
+        backbone.load_pretrained()
+    model.load_state_dict(state, strict=False)
+    return model
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)

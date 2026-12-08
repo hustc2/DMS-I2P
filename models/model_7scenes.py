@@ -19,7 +19,7 @@ from vision3d.ops import (
 )
 
 class I2PREG(nn.Module):
-    def __init__(self, cfg):
+    def __init__(self, cfg, *, pretrained_backbone=True):
         super().__init__()
         self.cfg = cfg
 
@@ -32,7 +32,7 @@ class I2PREG(nn.Module):
             self.cfg.base_voxel_size * self.cfg.kpconv_sigma,
         )
 
-        self.img_bone = ImgBone()
+        self.img_bone = ImgBone(pretrained_backbone=pretrained_backbone)
 
         self.atten1 = CrossModalFusionModule(
             self.cfg.img_input_dim[0],

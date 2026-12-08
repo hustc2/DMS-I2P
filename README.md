@@ -33,11 +33,10 @@ data/
 
 | Weights | Expected path |
 | --- | --- |
-| DINOv3 ConvNeXt-Tiny (LVD-1689M) | `ckpt/dinov3_convnext_tiny.pth` |
-| DMS-I2P for 7-Scenes | `output/7Scenes/ckpt_dir/ckpt_14.pth` |
-| DMS-I2P for RGB-D Scenes V2 | `output/RGBDScenesV2/ckpt_dir/ckpt_13.pth` |
+| DMS-I2P for 7-Scenes | `ckpt/model_7scenes.pth` |
+| DMS-I2P for RGB-D Scenes V2 | `ckpt/model_rgbdscenes.pth` |
 
-Obtain the backbone weights from [Meta's DINOv3 release](https://github.com/facebookresearch/dinov3#pretrained-models) and save them under the filename above.
+Both model checkpoints include the DINOv3 ConvNeXt-Tiny backbone. If you use a checkpoint that omits backbone weights, save the standalone weights from [Meta's DINOv3 release](https://github.com/facebookresearch/dinov3#pretrained-models) as `ckpt/dinov3_convnext_tiny.pth`.
 
 The evaluation scripts accept a model state dict or a training checkpoint containing `model`. Use the checkpoint utility to inspect checkpoint contents and export weights for evaluation. Extraction writes a new file and keeps the source intact.
 
@@ -51,6 +50,8 @@ python ckpt/checkpoint.py extract ckpt/ckpt_rgbdscenes.pth ckpt/model_rgbdscenes
 
 The paper uses [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) for monocular depth estimation. Generate depth predictions from the RGB test images and save each as a single-channel NumPy array (`.npy`) of shape `(480, 640)`.
 
+Store predicted depth under `output/7Scenes/depth/test/` or `output/RGBDScenesV2/depth/test/`. Mirror each sample's relative `depth_file` path and replace its extension with `.npy`. `--output_root` changes the base directory for predicted depth and evaluation outputs.
+
 ## Evaluation
 
 Run the corresponding command from the repository root.
@@ -60,14 +61,7 @@ python test_7scenes.py
 python test_rgbdscenes.py
 ```
 
-To load the extracted weights from the `ckpt/` directory, pass the file path explicitly.
-
-```bash
-python test_7scenes.py --checkpoint ckpt/model_7scenes.pth
-python test_rgbdscenes.py --checkpoint ckpt/model_rgbdscenes.pth
-```
-
-When `--checkpoint` is omitted, `--output_root` and `--ckptnum` determine the checkpoint path as shown above.
+The default paths for weights, data, and outputs are relative to the repository root. Use `--checkpoint PATH` or `--dataset_dir PATH` to override the weights or dataset location. To use the legacy `<output_root>/ckpt_dir/ckpt_<N>.pth` layout, pass `--ckptnum N`. An explicit `--checkpoint` takes precedence over `--ckptnum`.
 
 ## Acknowledgments
 

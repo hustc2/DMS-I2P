@@ -1,16 +1,17 @@
 import argparse
-import os
-import os.path as osp
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 def get_config():
     parser = argparse.ArgumentParser()
 
     # General experiment settings
-    parser.add_argument("--output_root", default="output/RGBDScenesV2")
+    parser.add_argument("--output_root", default=str(PROJECT_ROOT / "output" / "RGBDScenesV2"))
     parser.add_argument("--seed", type=int, default=406)
 
     # Data
-    parser.add_argument("--dataset_dir", default="data/RGBDScenesV2")
+    parser.add_argument("--dataset_dir", default=str(PROJECT_ROOT / "data" / "RGBDScenesV2"))
     parser.add_argument("--matching_radius_3d", type=float, default=0.0375)
     parser.add_argument("--matching_radius_2d", type=float, default=8.0)
     parser.add_argument("--overlap_threshold", type=float, default=None)
@@ -23,10 +24,10 @@ def get_config():
     parser.add_argument("--save_freq", type=int, default=4)
     parser.add_argument("--eval_freq", type=int, default=1)
     parser.add_argument("--resume", type=bool, default=True)
-    parser.add_argument("--ckptnum", type=int, default=13)
 
     # Test settings
-    parser.add_argument("--checkpoint", help="Model weights or a training checkpoint. Overrides --ckptnum.")
+    parser.add_argument("--checkpoint", help="Model weights or a training checkpoint (default: ckpt/model_rgbdscenes.pth).")
+    parser.add_argument("--ckptnum", type=int, help="Legacy checkpoint number under --output_root/ckpt_dir.")
     parser.add_argument("--test_batch_size", type=int, default=1)
     parser.add_argument("--test_num_workers", type=int, default=8)
     parser.add_argument("--test_max_points", type=int, default=30000)
@@ -93,5 +94,10 @@ def get_config():
     parser.add_argument("--loss_fine_max_correspondences", type=int, default=256)
 
     args = parser.parse_args()
+    if args.checkpoint is None:
+        if args.ckptnum is None:
+            args.checkpoint = str(PROJECT_ROOT / "ckpt" / "model_rgbdscenes.pth")
+        else:
+            args.checkpoint = str(Path(args.output_root) / "ckpt_dir" / f"ckpt_{args.ckptnum}.pth")
 
     return args
