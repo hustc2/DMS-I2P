@@ -65,4 +65,9 @@ The default paths for weights, data, and outputs are relative to the repository 
 
 ## Acknowledgments
 
-The implementation uses Vision3D, DINOv3, and the 2D3D-MATR benchmark data. The bundled DINOv3 files are distributed under the [DINOv3 License](dinov3/LICENSE.md).
+- ConvNeXt-Tiny image backbone from [DINOv3](https://github.com/facebookresearch/dinov3)
+- Preprocessed benchmark datasets from [2D3D-MATR](https://github.com/minhaolee/2D3DMATR)
+- Point-cloud operations and registration utilities from [Vision3D](https://github.com/qinzheng93/vision3d)
+- Monocular depth estimation from [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2)
+
+The bundled DINOv3 files are distributed under the [DINOv3 License](dinov3/LICENSE.md).
