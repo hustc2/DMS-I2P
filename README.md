@@ -39,6 +39,14 @@ data/
 
 Obtain the backbone weights from [Meta's DINOv3 release](https://github.com/facebookresearch/dinov3#pretrained-models) and save them under the filename above.
 
+The evaluation scripts accept a model state dict or a training checkpoint containing `model`. Use the checkpoint utility to inspect checkpoint contents and export weights for evaluation. Extraction writes a new file and keeps the source intact.
+
+```bash
+python ckpt/checkpoint.py inspect ckpt/ckpt_7scenes.pth --list-tensors
+python ckpt/checkpoint.py extract ckpt/ckpt_7scenes.pth ckpt/model_7scenes.pth
+python ckpt/checkpoint.py extract ckpt/ckpt_rgbdscenes.pth ckpt/model_rgbdscenes.pth
+```
+
 ### Predicted depth
 
 The paper uses [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) for monocular depth estimation. Generate depth predictions from the RGB test images and save each as a single-channel NumPy array (`.npy`) of shape `(480, 640)`.
@@ -51,6 +59,15 @@ Run the corresponding command from the repository root.
 python test_7scenes.py
 python test_rgbdscenes.py
 ```
+
+To load the extracted weights from the `ckpt/` directory, pass the file path explicitly.
+
+```bash
+python test_7scenes.py --checkpoint ckpt/model_7scenes.pth
+python test_rgbdscenes.py --checkpoint ckpt/model_rgbdscenes.pth
+```
+
+When `--checkpoint` is omitted, `--output_root` and `--ckptnum` determine the checkpoint path as shown above.
 
 ## Acknowledgments
 

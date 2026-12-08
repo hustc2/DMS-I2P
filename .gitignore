@@ -1,6 +1,7 @@
 # Local datasets, weights, and evaluation artifacts
 /data/
-/ckpt/
+/ckpt/*
+!/ckpt/checkpoint.py
 /output/
 *.pth
 *.pt

@@ -26,6 +26,7 @@ def get_config():
     parser.add_argument("--ckptnum", type=int, default=13)
 
     # Test settings
+    parser.add_argument("--checkpoint", help="Model weights or a training checkpoint. Overrides --ckptnum.")
     parser.add_argument("--test_batch_size", type=int, default=1)
     parser.add_argument("--test_num_workers", type=int, default=8)
     parser.add_argument("--test_max_points", type=int, default=30000)

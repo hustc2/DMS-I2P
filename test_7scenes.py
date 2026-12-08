@@ -1,5 +1,4 @@
 import torch
-import torch.nn as nn
 from tqdm import tqdm
 import logging
 import datetime
@@ -9,6 +8,7 @@ import os
 from torch import Tensor
 from collections import defaultdict
 
+from ckpt.checkpoint import load_model_state_dict
 from load_data_7scenes import test_data_loader
 from models.model_7scenes import I2PREG
 from config_7scenes import get_config
@@ -52,21 +52,12 @@ def move_to_cuda(x):
         x = x.cuda()
     return x
 
-def restore_checkpoint(ckpt_dir, state, device):
-    loaded_state = torch.load(ckpt_dir, map_location=device)
-    state["model"].load_state_dict(loaded_state["model"], strict=False)
-    state["cosineScheduler"].load_state_dict(loaded_state["cosineScheduler"])
-    state["optimizer"].load_state_dict(loaded_state["optimizer"])
-    state["epoch"] = loaded_state["epoch"]
-    return state
-
 def test(cfg):
     fix_random_seed(cfg.seed)
     device = torch.device("cuda")
 
     os.makedirs(cfg.output_root, exist_ok=True)
-    ckpt_dir = os.path.join(cfg.output_root, "ckpt_dir")
-    os.makedirs(ckpt_dir, exist_ok=True)
+    checkpoint_path = cfg.checkpoint or os.path.join(cfg.output_root, "ckpt_dir", f"ckpt_{cfg.ckptnum}.pth")
 
     current_time = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     log_file = os.path.join(cfg.output_root, f"testing_log_{current_time}.txt")
@@ -81,15 +72,7 @@ def test(cfg):
     test_loader, _ = test_data_loader(cfg)
 
     model = I2PREG(cfg).to(device)
-
-    optimizer = torch.optim.Adam(model.parameters(), lr=1e-4, weight_decay=1e-6)
-    cosineScheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=10, eta_min=1e-5)
-
-    state = dict(model=model, cosineScheduler=cosineScheduler, optimizer=optimizer, epoch=0)
-
-    state = restore_checkpoint(os.path.join(ckpt_dir, f"ckpt_{cfg.ckptnum}.pth"), state, device="cpu")
-    model = state["model"]
-
+    model.load_state_dict(load_model_state_dict(checkpoint_path), strict=False)
     model.eval()
     with torch.no_grad():
         progress_bar = tqdm(enumerate(test_loader), total=len(test_loader))
