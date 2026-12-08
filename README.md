@@ -43,8 +43,14 @@ Both model checkpoints include the DINOv3 ConvNeXt-Tiny backbone. If you use a c
 
 ### Predicted depth
 
-The paper uses [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) with the `depth_anything_v2_metric_hypersim_vitl` checkpoint for monocular depth estimation. Generate depth predictions from the RGB test images and save each as a single-channel NumPy array (`.npy`) of shape `(480, 640)`.
+The depth maps were generated with the `depth_anything_v2_metric_hypersim_vitl` checkpoint from [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2).
 
+| Dataset | Extract to | Download | Extraction code |
+| --- | --- | --- | --- |
+| 7-Scenes | `output/7Scenes/depth/test/` | [Baidu Netdisk](https://pan.baidu.com/s/1R_TADXNz_ndSIa9Bdf1_dQ?pwd=64ik) | `64ik` |
+| RGBDScenesV2 | `output/RGBDScenesV2/depth/test/` | [Baidu Netdisk](https://pan.baidu.com/s/1BlybUmd3uAWyue1LEde9AQ?pwd=megq) | `megq` |
+
+Preserve the scene and sequence subdirectories when extracting. Each depth map is a single-channel NumPy array of shape `(480, 640)`. The evaluation scripts look for each sample's relative `depth_file` path under `depth/test/`, with the extension replaced by `.npy`. If you set `--output_root`, use its `depth/test/` subdirectory.
 
 ## Evaluation
 
