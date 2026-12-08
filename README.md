@@ -47,10 +47,10 @@ The depth maps were generated with the `depth_anything_v2_metric_hypersim_vitl` 
 
 | Dataset | Extract to | Download | Extraction code |
 | --- | --- | --- | --- |
-| 7-Scenes | `output/7Scenes/depth/test/` | [Baidu Netdisk](https://pan.baidu.com/s/1R_TADXNz_ndSIa9Bdf1_dQ?pwd=64ik) | `64ik` |
-| RGBDScenesV2 | `output/RGBDScenesV2/depth/test/` | [Baidu Netdisk](https://pan.baidu.com/s/1BlybUmd3uAWyue1LEde9AQ?pwd=megq) | `megq` |
+| 7-Scenes | `output/` | [Baidu Netdisk](https://pan.baidu.com/s/1R_TADXNz_ndSIa9Bdf1_dQ?pwd=64ik) | `64ik` |
+| RGBDScenesV2 | `output/` | [Baidu Netdisk](https://pan.baidu.com/s/1BlybUmd3uAWyue1LEde9AQ?pwd=megq) | `megq` |
 
-Preserve the scene and sequence subdirectories when extracting. Each depth map is a single-channel NumPy array of shape `(480, 640)`. The evaluation scripts look for each sample's relative `depth_file` path under `depth/test/`, with the extension replaced by `.npy`. If you set `--output_root`, use its `depth/test/` subdirectory.
+Extract both archives directly into `output/`. Each archive already contains its dataset directory and the required subdirectories. Each depth map is a single-channel NumPy array of shape `(480, 640)`. The evaluation scripts look for each sample's relative `depth_file` path under `depth/test/`, with the extension replaced by `.npy`. If you set `--output_root`, use its `depth/test/` subdirectory.
 
 ## Evaluation
 
