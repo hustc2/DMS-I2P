@@ -16,15 +16,6 @@ def get_config():
     parser.add_argument("--matching_radius_2d", type=float, default=8.0)
     parser.add_argument("--overlap_threshold", type=float, default=None)
 
-    # Train settings
-    parser.add_argument("--train_batch_size", type=int, default=1)
-    parser.add_argument("--train_num_workers", type=int, default=8)
-    parser.add_argument("--train_max_points", type=int, default=30000)
-    parser.add_argument("--num_epochs", type=int, default=20)
-    parser.add_argument("--save_freq", type=int, default=4)
-    parser.add_argument("--eval_freq", type=int, default=1)
-    parser.add_argument("--resume", type=bool, default=True)
-
     # Test settings
     parser.add_argument("--checkpoint", help="Model weights or a training checkpoint (default: ckpt/model_rgbdscenes.pth).")
     parser.add_argument("--ckptnum", type=int, help="Legacy checkpoint number under --output_root/ckpt_dir.")
